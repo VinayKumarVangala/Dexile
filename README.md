@@ -67,8 +67,8 @@ sudo apt-get install build-essential python3 python3-dev libx11-dev libxtst-dev 
    ```
 
 5. **Connect from Mobile/Web**
-   - Open your web browser on mobile device
-   - Navigate to `http://YOUR_DESKTOP_IP:3000`
+   - Open `client.html` on your web browser on mobile device
+   - Enter `YOUR_DESKTOP_IP:3000`
    - Enter the authentication code displayed in the server console
 
 ## 🚀 Usage
@@ -199,21 +199,21 @@ While the server is running, you can use these commands:
 DEBUG=dexile:* npm start
 ```
 
-## 📱 Mobile Browser Compatibility
+## Mobile Browser Compatibility
 
 - **iOS Safari**: Full support
 - **Android Chrome**: Full support
 - **Firefox Mobile**: Full support
 - **Edge Mobile**: Full support
 
-## 🎯 Performance Tips
+## Performance Tips
 
 - **Local Network**: Use on same WiFi network for best performance
 - **File Transfer**: Smaller files transfer faster
 - **Gesture Response**: Ensure stable connection for smooth gestures
 - **Battery**: Keep mobile device charged during extended use
 
-## 🔄 Updates & Maintenance
+## Updates & Maintenance
 
 ### Updating Dependencies
 ```bash
@@ -227,7 +227,7 @@ rm -rf transfers/incoming/*
 rm -rf transfers/outgoing/*
 ```
 
-## 📝 Development
+## Development
 
 ### Project Structure
 ```
@@ -254,7 +254,7 @@ dexile/
 4. Test thoroughly
 5. Submit pull request
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - Check the troubleshooting section
