@@ -1,0 +1,16 @@
+{
+  "name": "@dexile/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schema and example checks for the DEXILE protocol",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

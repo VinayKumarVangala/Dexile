@@ -1,0 +1,235 @@
+[
+  {
+    "name": "hello.ack",
+    "message": {
+      "v": 1,
+      "type": "hello.ack",
+      "re": "r1",
+      "payload": {
+        "version": 1,
+        "host_fingerprint": "_zdhbs5qPwzZswinbA4yqQynOy5qwABhxeKDqsIBB00",
+        "challenge": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+      }
+    }
+  },
+  {
+    "name": "session.ready",
+    "message": {
+      "v": 1,
+      "type": "session.ready",
+      "re": "r1",
+      "payload": {
+        "session_id": "gIGCg4SFhoeIiYqLjI2Ojw",
+        "heartbeat_interval_ms": 2000,
+        "timeout_ms": 6000
+      }
+    }
+  },
+  {
+    "name": "capabilities",
+    "message": {
+      "v": 1,
+      "type": "capabilities",
+      "payload": {
+        "protocol_version": 1,
+        "host": {
+          "name": "Test PC",
+          "os": "windows",
+          "version": "0.1.0"
+        },
+        "flags": {
+          "input.pointer_move": true,
+          "input.pointer_buttons": true,
+          "input.scroll": true,
+          "input.text": true,
+          "input.special_keys": true,
+          "clipboard.read_text": true,
+          "clipboard.write_text": true,
+          "files.upload": true,
+          "files.download": true,
+          "files.cancel": true,
+          "presentation.controls": true,
+          "media.controls": true
+        },
+        "limits": {
+          "max_text_chars": 4096,
+          "max_clipboard_bytes": 262144,
+          "max_file_bytes": 2147483648
+        }
+      }
+    }
+  },
+  {
+    "name": "heartbeat",
+    "message": {
+      "v": 1,
+      "type": "heartbeat",
+      "re": "r1",
+      "payload": {}
+    }
+  },
+  {
+    "name": "session.close",
+    "message": {
+      "v": 1,
+      "type": "session.close",
+      "payload": {
+        "reason": "user"
+      }
+    }
+  },
+  {
+    "name": "ack",
+    "message": {
+      "v": 1,
+      "type": "ack",
+      "re": "r1",
+      "payload": {}
+    }
+  },
+  {
+    "name": "pairing.commit",
+    "message": {
+      "v": 1,
+      "type": "pairing.commit",
+      "re": "r1",
+      "payload": {
+        "commitment": "m558tGZTTijR8TunQBWRZeGc8QbN0AmBOgM8cJW9G5Q"
+      }
+    }
+  },
+  {
+    "name": "pairing.challenge",
+    "message": {
+      "v": 1,
+      "type": "pairing.challenge",
+      "re": "r1",
+      "payload": {
+        "host_nonce": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8"
+      }
+    }
+  },
+  {
+    "name": "pairing.complete",
+    "message": {
+      "v": 1,
+      "type": "pairing.complete",
+      "re": "r1",
+      "payload": {
+        "device_id": "gIGCg4SFhoeIiYqLjI2Ojw"
+      }
+    }
+  },
+  {
+    "name": "clipboard.host_result",
+    "message": {
+      "v": 1,
+      "type": "clipboard.host_result",
+      "re": "r1",
+      "payload": {
+        "text": "Example text"
+      }
+    }
+  },
+  {
+    "name": "clipboard.status",
+    "message": {
+      "v": 1,
+      "type": "clipboard.status",
+      "re": "r1",
+      "payload": {
+        "result": "written"
+      }
+    }
+  },
+  {
+    "name": "transfer.list_result",
+    "message": {
+      "v": 1,
+      "type": "transfer.list_result",
+      "re": "r1",
+      "payload": {
+        "files": [
+          {
+            "file_id": "gIGCg4SFhoeIiYqLjI2Ojw",
+            "name": "report.pdf",
+            "size": 1024
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "transfer.accept",
+    "message": {
+      "v": 1,
+      "type": "transfer.accept",
+      "re": "r1",
+      "payload": {
+        "transfer_id": "gIGCg4SFhoeIiYqLjI2Ojw",
+        "ticket": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "name": "photo.jpg",
+        "size": 2048
+      }
+    }
+  },
+  {
+    "name": "transfer.progress",
+    "message": {
+      "v": 1,
+      "type": "transfer.progress",
+      "payload": {
+        "transfer_id": "gIGCg4SFhoeIiYqLjI2Ojw",
+        "bytes": 512
+      }
+    }
+  },
+  {
+    "name": "transfer.cancelled",
+    "message": {
+      "v": 1,
+      "type": "transfer.cancelled",
+      "re": "r1",
+      "payload": {
+        "transfer_id": "gIGCg4SFhoeIiYqLjI2Ojw"
+      }
+    }
+  },
+  {
+    "name": "transfer.complete",
+    "message": {
+      "v": 1,
+      "type": "transfer.complete",
+      "payload": {
+        "transfer_id": "gIGCg4SFhoeIiYqLjI2Ojw",
+        "bytes": 2048
+      }
+    }
+  },
+  {
+    "name": "error",
+    "message": {
+      "v": 1,
+      "type": "error",
+      "re": "r1",
+      "payload": {
+        "code": "clipboard_empty",
+        "message": "The computer clipboard is empty.",
+        "retryable": true
+      }
+    }
+  },
+  {
+    "name": "error for a transfer",
+    "message": {
+      "v": 1,
+      "type": "error",
+      "payload": {
+        "code": "transfer_interrupted",
+        "message": "The computer clipboard is empty.",
+        "retryable": true,
+        "transfer_id": "gIGCg4SFhoeIiYqLjI2Ojw"
+      }
+    }
+  }
+]

@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/client-message.schema.json",
+  "title": "Messages sent by the client",
+  "oneOf": [
+    {
+      "title": "hello",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "hello"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "session.schema.json#/$defs/hello"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "session.start",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "session.start"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "session.schema.json#/$defs/session.start"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "heartbeat",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "heartbeat"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "session.schema.json#/$defs/heartbeat"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "session.close",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "session.close"
+        },
+        "payload": {
+          "$ref": "session.schema.json#/$defs/session.close"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pairing.begin",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pairing.begin"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "pairing.schema.json#/$defs/pairing.begin"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pairing.nonce",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pairing.nonce"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "pairing.schema.json#/$defs/pairing.nonce"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pairing.approve",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pairing.approve"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "pairing.schema.json#/$defs/pairing.approve"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pairing.revoke",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pairing.revoke"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "pairing.schema.json#/$defs/pairing.revoke"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pointer.move",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pointer.move"
+        },
+        "payload": {
+          "$ref": "input.schema.json#/$defs/pointer.move"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pointer.button",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pointer.button"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "input.schema.json#/$defs/pointer.button"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "pointer.scroll",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "pointer.scroll"
+        },
+        "payload": {
+          "$ref": "input.schema.json#/$defs/pointer.scroll"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "keyboard.text",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "keyboard.text"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "input.schema.json#/$defs/keyboard.text"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "keyboard.key",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "keyboard.key"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "input.schema.json#/$defs/keyboard.key"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "clipboard.get_host",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "clipboard.get_host"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "clipboard.schema.json#/$defs/clipboard.get_host"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "clipboard.set_host",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "clipboard.set_host"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "clipboard.schema.json#/$defs/clipboard.set_host"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "transfer.list",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "transfer.list"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "transfer.schema.json#/$defs/transfer.list"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "transfer.offer",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "transfer.offer"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "transfer.schema.json#/$defs/transfer.offer"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "transfer.request",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "transfer.request"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "transfer.schema.json#/$defs/transfer.request"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "transfer.cancel",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "transfer.cancel"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "transfer.schema.json#/$defs/transfer.cancel"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

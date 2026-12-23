@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/pairing.schema.json",
+  "title": "DEXILE pairing payloads",
+  "$defs": {
+    "pairing.begin": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "qr",
+            "code"
+          ]
+        },
+        "device_name": {
+          "$ref": "common.schema.json#/$defs/display_name"
+        },
+        "device_public_key": {
+          "$ref": "common.schema.json#/$defs/public_key"
+        },
+        "signature": {
+          "$ref": "common.schema.json#/$defs/signature"
+        },
+        "token_proof": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        }
+      },
+      "required": [
+        "method",
+        "device_name",
+        "device_public_key",
+        "signature"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "method": {
+            "const": "qr"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "token_proof"
+        ]
+      },
+      "else": {
+        "properties": {
+          "token_proof": false
+        }
+      }
+    },
+    "pairing.commit": {
+      "type": "object",
+      "properties": {
+        "commitment": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        }
+      },
+      "required": [
+        "commitment"
+      ],
+      "additionalProperties": false
+    },
+    "pairing.nonce": {
+      "type": "object",
+      "properties": {
+        "client_nonce": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        }
+      },
+      "required": [
+        "client_nonce"
+      ],
+      "additionalProperties": false
+    },
+    "pairing.challenge": {
+      "type": "object",
+      "properties": {
+        "host_nonce": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        }
+      },
+      "required": [
+        "host_nonce"
+      ],
+      "additionalProperties": false
+    },
+    "pairing.approve": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "pairing.complete": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    },
+    "pairing.revoke": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

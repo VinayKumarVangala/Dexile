@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/input.schema.json",
+  "title": "DEXILE input payloads",
+  "$defs": {
+    "pointer.move": {
+      "type": "object",
+      "properties": {
+        "dx": {
+          "type": "integer",
+          "minimum": -4096,
+          "maximum": 4096
+        },
+        "dy": {
+          "type": "integer",
+          "minimum": -4096,
+          "maximum": 4096
+        }
+      },
+      "required": [
+        "dx",
+        "dy"
+      ],
+      "additionalProperties": false
+    },
+    "pointer.button": {
+      "type": "object",
+      "properties": {
+        "button": {
+          "enum": [
+            "left",
+            "right",
+            "middle"
+          ]
+        },
+        "action": {
+          "enum": [
+            "press",
+            "release",
+            "click",
+            "double_click"
+          ]
+        }
+      },
+      "required": [
+        "button",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "pointer.scroll": {
+      "type": "object",
+      "properties": {
+        "dx": {
+          "type": "integer",
+          "minimum": -1200,
+          "maximum": 1200
+        },
+        "dy": {
+          "type": "integer",
+          "minimum": -1200,
+          "maximum": 1200
+        }
+      },
+      "required": [
+        "dx",
+        "dy"
+      ],
+      "additionalProperties": false
+    },
+    "keyboard.text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f]*$"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "keyboard.key": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "enum": [
+            "enter",
+            "backspace",
+            "tab",
+            "escape",
+            "delete",
+            "insert",
+            "space",
+            "arrow_up",
+            "arrow_down",
+            "arrow_left",
+            "arrow_right",
+            "home",
+            "end",
+            "page_up",
+            "page_down",
+            "ctrl",
+            "alt",
+            "shift",
+            "meta",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "media_play_pause",
+            "media_next",
+            "media_previous",
+            "volume_up",
+            "volume_down",
+            "volume_mute"
+          ]
+        },
+        "action": {
+          "enum": [
+            "tap",
+            "press",
+            "release"
+          ]
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ctrl",
+              "alt",
+              "shift",
+              "meta"
+            ]
+          },
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "key",
+        "action",
+        "modifiers"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
