@@ -23,6 +23,41 @@
       ],
       "additionalProperties": false
     },
+    "clipboard.list_host": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "clipboard.host_list": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 262144
+          }
+        },
+        "omitted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "history": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items",
+        "omitted",
+        "history"
+      ],
+      "additionalProperties": false
+    },
     "clipboard.set_host": {
       "type": "object",
       "properties": {

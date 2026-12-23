@@ -19,8 +19,8 @@ Web client ───┘            │       └── ClipboardAdapter ─┘
 | Android app | `android/` | Touchpad, keyboard, clipboard, files, discovery |
 | Web client | `web/` | The same functions within browser limits |
 
-Today `protocol/`, `host/core/` and `host/platform/api/` exist, with minimal Android and web apps. They read and check
-protocol messages but cannot connect. OS adapters and the host app come in later phases.
+The Windows host and the Android app cover pairing, input, clipboard and files. The web client only checks protocol
+messages so far, and Linux and macOS have no adapter yet.
 
 ## Rules
 

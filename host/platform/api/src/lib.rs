@@ -2,6 +2,8 @@
 //!
 //! Nothing here may refer to a specific operating system.
 
+use std::path::Path;
+
 mod input;
 #[cfg(feature = "testing")]
 pub mod testing;
@@ -27,6 +29,8 @@ pub enum PlatformError {
     ClipboardUnsupportedFormat,
     #[error("the clipboard is in use or not accessible")]
     ClipboardUnavailable,
+    #[error("the operating system could not protect or read a secret")]
+    SecretStorage,
 }
 
 pub type Result<T> = std::result::Result<T, PlatformError>;
@@ -68,5 +72,29 @@ pub trait InputAdapter: Send + Sync {
 pub trait ClipboardAdapter: Send + Sync {
     fn capabilities(&self) -> ClipboardCapabilities;
     fn read_text(&self) -> Result<String>;
+    /// Older text kept by the operating system, newest first, or `None` if it keeps none.
+    fn read_history(&self) -> Result<Option<Vec<String>>> {
+        Ok(None)
+    }
     fn write_text(&self, text: &str) -> Result<()>;
 }
+
+/// Services from the operating system that are not input or clipboard.
+pub trait SystemAdapter: Send + Sync {
+    fn os(&self) -> &'static str;
+    fn host_name(&self) -> String;
+    /// Encrypts a secret so that only the current user can read it.
+    fn protect(&self, secret: &[u8]) -> Result<Vec<u8>>;
+    fn unprotect(&self, protected: &[u8]) -> Result<Vec<u8>>;
+    /// Names of network adapters on networks that the user has not trusted.
+    fn untrusted_adapters(&self) -> Result<Vec<String>>;
+    fn free_space(&self, folder: &Path) -> Option<u64>;
+    /// Whether a single file name is safe and storable on this platform.
+    fn is_valid_file_name(&self, name: &str) -> bool;
+    /// Marks a received file as coming from another computer.
+    fn mark_received(&self, file: &Path) -> std::io::Result<()>;
+}
+
+/// Everything the host needs from one operating system.
+pub trait Platform: InputAdapter + ClipboardAdapter + SystemAdapter {}
+impl<T: InputAdapter + ClipboardAdapter + SystemAdapter> Platform for T {}

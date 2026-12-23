@@ -1,11 +1,11 @@
 # Platform Support
 
-Nothing here is released yet. "Planned" is intent, not a claim of tested support.
+Nothing here is released yet. "Planned" is intent, not a claim of tested support. "In development" means that it can be built and run from source.
 
 | Platform | Role | Phase | Status |
 | --- | --- | --- | --- |
-| Windows 10 and 11 | Host | 1 to 6 | Planned |
-| Android 8.0 (API 26) and later | Client | 1 to 6 | Planned |
+| Windows 10 and 11 | Host | 1 to 6 | In development |
+| Android 8.0 (API 26) and later | Client | 1 to 6 | In development. Android 8 and 9 cannot connect yet because they lack TLS 1.3 |
 | Modern desktop browsers | Client | 6 | Planned |
 | Linux | Host | 7 | Planned; X11 and Wayland need separate work |
 | macOS | Host | 7 | Planned; needs Accessibility permission |

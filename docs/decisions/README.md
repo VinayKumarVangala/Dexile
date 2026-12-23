@@ -13,3 +13,4 @@ Changing one of these needs maintainer approval and an update here.
 | 7 | ZXing for QR scanning | Avoids the usage metrics sent by ML Kit | Slightly weaker scanning in poor light |
 | 8 | Defaults: port 47823, 2 GiB file limit, Android API 26, one active controller | The SRS leaves these open | Port, file limit and session policy are configurable |
 | 9 | Web client checks messages with `@cfworker/json-schema` | Uses the shared schemas directly and works under a strict content security policy, unlike validators that generate code | One runtime dependency |
+| 10 | Optional **Open to connect** setting, off by default | Requested by the maintainer: phones on a trusted network can connect without approval on the host | Anyone on that network can take control while it is on |

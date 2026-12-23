@@ -1,6 +1,6 @@
 # Security Design
 
-Status: draft. It must be reviewed before pairing or session code is written.
+Status: reviewed and accepted by the maintainer on 23 December 2026.
 
 ## What is protected
 
@@ -64,12 +64,18 @@ tickets or signatures. Tests check this with marker values. There is no telemetr
   and someone who intercepts that first visit could supply a modified page. Pairing codes do not fix this. The web
   client is therefore less secure than Android and must say so. It may be disabled in host settings.
 - **Compromised devices:** malware already on either device is out of scope.
+- **Open to connect:** while this host setting is on, anyone on the same network can pair without approval and then
+  control the computer. The first connection also cannot detect interception, because nobody compares a code. Traffic is
+  still encrypted and device keys are still checked. It is off by default, the host shows a warning while it is on, and
+  devices that joined this way are marked. Turning it off stops new devices but keeps those already paired.
 - **Typed control:** a paired device can do whatever a keyboard and mouse can do. Pairing is a high-trust action.
+- **Clipboard history:** a paired device can ask for the text in Windows clipboard history, not only the current text.
+  Windows leaves out items that a program, such as a password manager, marks as private.
 - **Restricted targets:** Windows blocks input to elevated apps and the secure desktop. DEXILE does not bypass this.
 
-## Review checklist
+## Accepted decisions
 
-- [ ] QR pairing without an extra approval click is acceptable as the default
-- [ ] Six digits and five attempts are acceptable
-- [ ] The web client's weaker trust is acceptable for a beta
-- [ ] One device identity has all permissions in the first release
+- [x] QR pairing without an extra approval click is acceptable as the default
+- [x] Six digits and five attempts are acceptable
+- [x] The web client's weaker trust is acceptable for a beta
+- [x] One device identity has all permissions in the first release

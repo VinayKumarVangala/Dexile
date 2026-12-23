@@ -27,7 +27,7 @@ choices! {
     ClientKind { Android, Web, Cli }
     HostOs { Windows, Linux, Macos }
     CloseReason { User, Replaced, Revoked, Timeout, Shutdown }
-    PairingMethod { Qr, Code }
+    PairingMethod { Qr, Code, Open }
     ButtonAction { Press, Release, Click, DoubleClick }
     KeyAction { Tap, Press, Release }
     ClipboardResult { Written }
@@ -96,6 +96,12 @@ payloads! {
     }
 
     ClipboardContent { text: ClipboardText }
+    ClipboardList {
+        #[serde(deserialize_with = "clipboard_items")]
+        items: Vec<ClipboardText>,
+        omitted: Bounded<0, 1000>,
+        history: bool,
+    }
     ClipboardStatus { result: ClipboardResult }
 
     OfferedFile { file_id: OpaqueId, name: FileName, size: ByteCount }
@@ -118,13 +124,17 @@ payloads! {
     }
 }
 
+/// Limits for a whole clipboard list.
+pub const MAX_CLIPBOARD_ITEMS: usize = 50;
+pub const MAX_CLIPBOARD_BYTES: usize = 262_144;
+
 pub type ProtocolVersion = Bounded<1, 1>;
 
 /// A pairing request. `token_proof` is present exactly when `method` is `Qr`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "RawPairingBegin")]
 pub struct PairingBegin {
-    method: PairingMethod,
+    pub method: PairingMethod,
     pub device_name: DisplayName,
     pub device_public_key: PublicKey,
     pub signature: Signature,
@@ -133,7 +143,7 @@ pub struct PairingBegin {
 }
 
 impl PairingBegin {
-    /// The QR token proof, or `None` for confirmation-code pairing.
+    /// The QR token proof, or `None` for the other methods.
     pub fn token_proof(&self) -> Option<&Bytes32> {
         self.token_proof.as_ref()
     }
@@ -204,6 +214,17 @@ fn versions<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<u16>, D::E
 
 fn modifiers<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<Modifier>, D::Error> {
     unique_list(deserializer, 0, 4)
+}
+
+fn clipboard_items<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Vec<ClipboardText>, D::Error> {
+    let items = Vec::<ClipboardText>::deserialize(deserializer)?;
+    let bytes: usize = items.iter().map(|text| text.as_str().len()).sum();
+    if items.is_empty() || items.len() > MAX_CLIPBOARD_ITEMS || bytes > MAX_CLIPBOARD_BYTES {
+        return Err(serde::de::Error::custom("clipboard list out of range"));
+    }
+    Ok(items)
 }
 
 fn file_list<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<OfferedFile>, D::Error> {
