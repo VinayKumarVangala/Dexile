@@ -210,7 +210,7 @@ and connections before choosing `targetSdk`. An unsigned Windows installer will 
 | --- | --- |
 | Node 24, npm 11, JDK 17, GitHub CLI | Installed |
 | Android Studio, SDK platforms 34 to 37, `adb` | Installed; `ANDROID_HOME` is not set and `adb` is not on `PATH` |
-| Rust | **Missing**; needed for Phase 0 |
-| Visual Studio C++ tools and Windows SDK | **Not detected** (Build Tools 2026 is present without the C++ workload); needed by Rust on Windows |
+| Rust 1.100 | Installed |
+| Visual Studio C++ tools and Windows SDK 10.0.26100 | Installed |
 
 A release signing key for Android is needed by Phase 6. It must be created and held by the maintainer, outside Git.

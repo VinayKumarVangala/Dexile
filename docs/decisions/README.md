@@ -12,3 +12,4 @@ Changing one of these needs maintainer approval and an update here.
 | 6 | Pin the host key; pair by QR or six-digit comparison | Safe on a LAN without a certificate authority | Browsers cannot pin |
 | 7 | ZXing for QR scanning | Avoids the usage metrics sent by ML Kit | Slightly weaker scanning in poor light |
 | 8 | Defaults: port 47823, 2 GiB file limit, Android API 26, one active controller | The SRS leaves these open | Port, file limit and session policy are configurable |
+| 9 | Web client checks messages with `@cfworker/json-schema` | Uses the shared schemas directly and works under a strict content security policy, unlike validators that generate code | One runtime dependency |

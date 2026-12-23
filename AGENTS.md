@@ -25,6 +25,7 @@ schemas before changing anything. SRS section 17 is mandatory.
 | Area | Command |
 | --- | --- |
 | Protocol | `npm ci --prefix protocol` then `npm test --prefix protocol` |
+| Host, web, Android | See `docs/setup/development.md` |
 
 Add tests for success, failure, malformed input and disconnection. Report what ran, the actual results and what could
 not be run. Finish with the completion report in SRS 17.2.

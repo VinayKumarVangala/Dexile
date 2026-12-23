@@ -19,7 +19,8 @@ Web client ───┘            │       └── ClipboardAdapter ─┘
 | Android app | `android/` | Touchpad, keyboard, clipboard, files, discovery |
 | Web client | `web/` | The same functions within browser limits |
 
-Only `protocol/` exists today. The rest arrives during Phase 0 and later.
+Today `protocol/`, `host/core/` and `host/platform/api/` exist, with minimal Android and web apps. They read and check
+protocol messages but cannot connect. OS adapters and the host app come in later phases.
 
 ## Rules
 
