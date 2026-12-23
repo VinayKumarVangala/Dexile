@@ -1,0 +1,19 @@
+[package]
+name = "dexile-platform"
+description = "Interfaces between the DEXILE host and the operating system"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# In-memory adapters for tests. Never enable this in a release build.
+testing = []
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
