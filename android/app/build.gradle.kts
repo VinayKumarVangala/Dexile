@@ -17,6 +17,19 @@ android {
         versionName = "0.1.0"
     }
 
+    // The release key is never in Git. Without it, release builds are left unsigned.
+    val releaseKey = providers.environmentVariable("DEXILE_KEYSTORE").orNull
+    if (releaseKey != null) {
+        val password = providers.environmentVariable("DEXILE_KEYSTORE_PASSWORD").get()
+        signingConfigs.create("release") {
+            storeFile = file(releaseKey)
+            storePassword = password
+            keyAlias = "dexile"
+            keyPassword = password
+        }
+        buildTypes.getByName("release") { signingConfig = signingConfigs.getByName("release") }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

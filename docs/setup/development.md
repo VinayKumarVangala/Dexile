@@ -79,6 +79,16 @@ a running DEXILE from the tray first.
 
 If the phone cannot connect, guest Wi-Fi may be keeping devices apart. Use a hotspot instead.
 
+## Releasing
+
+Pushing a tag such as `v0.1.0` builds both apps, signs the APK and publishes a preview with checksums. First set the same
+version in `host/Cargo.toml` and `android/app/build.gradle.kts`, raise `versionCode`, and write
+`docs/releases/<tag>.md`.
+
+The workflow needs two repository secrets: `ANDROID_KEYSTORE`, the keystore in Base64, and `ANDROID_KEYSTORE_PASSWORD`.
+The key must have the alias `dexile`. Only the maintainer holds it. Back it up outside Git, because updates signed with
+another key cannot be installed over the app.
+
 ## Moving download caches
 
 Rust and Gradle keep downloads in your user folder. To use another drive, set `CARGO_HOME` and `GRADLE_USER_HOME`,

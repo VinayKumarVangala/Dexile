@@ -5,7 +5,8 @@
 Use an Android phone as a touchpad and keyboard for your computer, share the clipboard on request, and move files both
 ways over your local network. No account or cloud service.
 
-> **Status: early development.** The Windows host and Android app work from source, but there is no release yet.
+> **Status: early development.** Preview builds for Windows and Android, when available, are on the
+> [Releases page](https://github.com/VinayKumarVangala/Dexile/releases).
 > The earlier Node.js prototype was removed because it was not safe to use; it remains in Git history.
 
 ## Features
