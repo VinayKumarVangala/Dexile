@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/session.schema.json",
+  "title": "DEXILE session payloads",
+  "$defs": {
+    "hello": {
+      "type": "object",
+      "properties": {
+        "supported_versions": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "client_kind": {
+          "enum": [
+            "android",
+            "web",
+            "cli"
+          ]
+        },
+        "client_name": {
+          "$ref": "common.schema.json#/$defs/display_name"
+        },
+        "client_version": {
+          "$ref": "common.schema.json#/$defs/version_string"
+        }
+      },
+      "required": [
+        "supported_versions",
+        "client_kind",
+        "client_name",
+        "client_version"
+      ],
+      "additionalProperties": false
+    },
+    "hello.ack": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "host_fingerprint": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        },
+        "challenge": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        }
+      },
+      "required": [
+        "version",
+        "host_fingerprint",
+        "challenge"
+      ],
+      "additionalProperties": false
+    },
+    "session.start": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        },
+        "signature": {
+          "$ref": "common.schema.json#/$defs/signature"
+        }
+      },
+      "required": [
+        "device_id",
+        "signature"
+      ],
+      "additionalProperties": false
+    },
+    "session.ready": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        },
+        "heartbeat_interval_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 180000
+        }
+      },
+      "required": [
+        "session_id",
+        "heartbeat_interval_ms",
+        "timeout_ms"
+      ],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "host": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "common.schema.json#/$defs/display_name"
+            },
+            "os": {
+              "enum": [
+                "windows",
+                "linux",
+                "macos"
+              ]
+            },
+            "version": {
+              "$ref": "common.schema.json#/$defs/version_string"
+            }
+          },
+          "required": [
+            "name",
+            "os",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "flags": {
+          "type": "object",
+          "properties": {
+            "input.pointer_move": {
+              "type": "boolean"
+            },
+            "input.pointer_buttons": {
+              "type": "boolean"
+            },
+            "input.scroll": {
+              "type": "boolean"
+            },
+            "input.text": {
+              "type": "boolean"
+            },
+            "input.special_keys": {
+              "type": "boolean"
+            },
+            "clipboard.read_text": {
+              "type": "boolean"
+            },
+            "clipboard.write_text": {
+              "type": "boolean"
+            },
+            "files.upload": {
+              "type": "boolean"
+            },
+            "files.download": {
+              "type": "boolean"
+            },
+            "files.cancel": {
+              "type": "boolean"
+            },
+            "presentation.controls": {
+              "type": "boolean"
+            },
+            "media.controls": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "input.pointer_move",
+            "input.pointer_buttons",
+            "input.scroll",
+            "input.text",
+            "input.special_keys",
+            "clipboard.read_text",
+            "clipboard.write_text",
+            "files.upload",
+            "files.download",
+            "files.cancel",
+            "presentation.controls",
+            "media.controls"
+          ],
+          "additionalProperties": false
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "max_text_chars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            },
+            "max_clipboard_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "max_file_bytes": {
+              "$ref": "common.schema.json#/$defs/byte_count"
+            }
+          },
+          "required": [
+            "max_text_chars",
+            "max_clipboard_bytes",
+            "max_file_bytes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol_version",
+        "host",
+        "flags",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "heartbeat": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "session.close": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "user",
+            "replaced",
+            "revoked",
+            "timeout",
+            "shutdown"
+          ]
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "ack": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

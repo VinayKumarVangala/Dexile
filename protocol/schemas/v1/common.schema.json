@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/common.schema.json",
+  "title": "Shared DEXILE types",
+  "$defs": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "opaque_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$",
+      "description": "16 random bytes, base64url without padding."
+    },
+    "bytes32": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "32 bytes, base64url without padding."
+    },
+    "public_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{87}$",
+      "description": "Uncompressed P-256 point, 65 bytes, base64url without padding."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "ECDSA P-256 with SHA-256, raw r||s, 64 bytes, base64url without padding."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+    },
+    "version_string": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z.+-]{1,64}$"
+    },
+    "file_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[^\\u0000-\\u001f\\u007f/\\\\]*$",
+      "not": {
+        "enum": [
+          ".",
+          ".."
+        ]
+      },
+      "description": "A single name, never a path. The host applies further platform-specific checks."
+    },
+    "byte_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "error_code": {
+      "enum": [
+        "unsupported_version",
+        "invalid_message",
+        "message_too_large",
+        "rate_limited",
+        "not_authenticated",
+        "permission_denied",
+        "session_expired",
+        "session_busy",
+        "authentication_failed",
+        "pairing_not_active",
+        "pairing_busy",
+        "pairing_expired",
+        "pairing_rejected",
+        "unsupported_capability",
+        "input_restricted",
+        "input_failed",
+        "clipboard_empty",
+        "clipboard_unsupported_format",
+        "clipboard_too_large",
+        "clipboard_unavailable",
+        "file_not_found",
+        "file_conflict",
+        "file_too_large",
+        "invalid_file_name",
+        "insufficient_space",
+        "transfer_not_found",
+        "transfer_interrupted",
+        "internal_error"
+      ]
+    }
+  }
+}

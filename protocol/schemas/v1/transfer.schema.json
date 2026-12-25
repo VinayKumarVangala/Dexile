@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dexile.invalid/schemas/v1/transfer.schema.json",
+  "title": "DEXILE transfer payloads",
+  "$defs": {
+    "transfer.list": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "transfer.list_result": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "file_id": {
+                "$ref": "common.schema.json#/$defs/opaque_id"
+              },
+              "name": {
+                "$ref": "common.schema.json#/$defs/file_name"
+              },
+              "size": {
+                "$ref": "common.schema.json#/$defs/byte_count"
+              }
+            },
+            "required": [
+              "file_id",
+              "name",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.offer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/file_name"
+        },
+        "size": {
+          "$ref": "common.schema.json#/$defs/byte_count"
+        },
+        "conflict": {
+          "enum": [
+            "fail",
+            "rename",
+            "replace"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "size",
+        "conflict"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.request": {
+      "type": "object",
+      "properties": {
+        "file_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        }
+      },
+      "required": [
+        "file_id"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.accept": {
+      "type": "object",
+      "properties": {
+        "transfer_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        },
+        "ticket": {
+          "$ref": "common.schema.json#/$defs/bytes32"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/file_name"
+        },
+        "size": {
+          "$ref": "common.schema.json#/$defs/byte_count"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "ticket",
+        "name",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.progress": {
+      "type": "object",
+      "properties": {
+        "transfer_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        },
+        "bytes": {
+          "$ref": "common.schema.json#/$defs/byte_count"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.cancel": {
+      "type": "object",
+      "properties": {
+        "transfer_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        }
+      },
+      "required": [
+        "transfer_id"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.cancelled": {
+      "type": "object",
+      "properties": {
+        "transfer_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        }
+      },
+      "required": [
+        "transfer_id"
+      ],
+      "additionalProperties": false
+    },
+    "transfer.complete": {
+      "type": "object",
+      "properties": {
+        "transfer_id": {
+          "$ref": "common.schema.json#/$defs/opaque_id"
+        },
+        "bytes": {
+          "$ref": "common.schema.json#/$defs/byte_count"
+        }
+      },
+      "required": [
+        "transfer_id",
+        "bytes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

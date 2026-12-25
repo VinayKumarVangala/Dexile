@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+target/
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.pem
+*.key
+*.pfx
+*.p12
+
+# User data and logs
+transfers/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

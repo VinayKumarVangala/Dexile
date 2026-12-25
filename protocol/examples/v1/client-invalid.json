@@ -1,0 +1,399 @@
+[
+  {
+    "name": "not an object",
+    "message": []
+  },
+  {
+    "name": "missing version",
+    "message": {
+      "type": "heartbeat",
+      "id": "r1",
+      "payload": {}
+    }
+  },
+  {
+    "name": "wrong version",
+    "message": {
+      "v": 2,
+      "type": "heartbeat",
+      "id": "r1",
+      "payload": {}
+    }
+  },
+  {
+    "name": "unknown type",
+    "message": {
+      "v": 1,
+      "type": "shell.exec",
+      "id": "r1",
+      "payload": {
+        "command": "whoami"
+      }
+    }
+  },
+  {
+    "name": "missing payload",
+    "message": {
+      "v": 1,
+      "type": "heartbeat",
+      "id": "r1"
+    }
+  },
+  {
+    "name": "unknown envelope field",
+    "message": {
+      "v": 1,
+      "type": "heartbeat",
+      "id": "r1",
+      "payload": {},
+      "admin": true
+    }
+  },
+  {
+    "name": "missing request id",
+    "message": {
+      "v": 1,
+      "type": "clipboard.get_host",
+      "payload": {}
+    }
+  },
+  {
+    "name": "host-only message from client",
+    "message": {
+      "v": 1,
+      "type": "pairing.complete",
+      "re": "r1",
+      "payload": {
+        "device_id": "gIGCg4SFhoeIiYqLjI2Ojw"
+      }
+    }
+  },
+  {
+    "name": "pointer out of range",
+    "message": {
+      "v": 1,
+      "type": "pointer.move",
+      "payload": {
+        "dx": 4097,
+        "dy": -7
+      }
+    }
+  },
+  {
+    "name": "pointer fraction",
+    "message": {
+      "v": 1,
+      "type": "pointer.move",
+      "payload": {
+        "dx": 0.5,
+        "dy": -7
+      }
+    }
+  },
+  {
+    "name": "pointer string",
+    "message": {
+      "v": 1,
+      "type": "pointer.move",
+      "payload": {
+        "dx": "5",
+        "dy": -7
+      }
+    }
+  },
+  {
+    "name": "pointer null",
+    "message": {
+      "v": 1,
+      "type": "pointer.move",
+      "payload": {
+        "dx": 12,
+        "dy": null
+      }
+    }
+  },
+  {
+    "name": "unknown button",
+    "message": {
+      "v": 1,
+      "type": "pointer.button",
+      "payload": {
+        "button": "side",
+        "action": "click"
+      }
+    }
+  },
+  {
+    "name": "scroll out of range",
+    "message": {
+      "v": 1,
+      "type": "pointer.scroll",
+      "payload": {
+        "dx": 0,
+        "dy": 1201
+      }
+    }
+  },
+  {
+    "name": "empty text",
+    "message": {
+      "v": 1,
+      "type": "keyboard.text",
+      "id": "r1",
+      "payload": {
+        "text": ""
+      }
+    }
+  },
+  {
+    "name": "text too long",
+    "message": {
+      "v": 1,
+      "type": "keyboard.text",
+      "id": "r1",
+      "payload": {
+        "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "name": "text with escape character",
+    "message": {
+      "v": 1,
+      "type": "keyboard.text",
+      "id": "r1",
+      "payload": {
+        "text": "\u001b[A"
+      }
+    }
+  },
+  {
+    "name": "unknown key",
+    "message": {
+      "v": 1,
+      "type": "keyboard.key",
+      "id": "r1",
+      "payload": {
+        "key": "power",
+        "action": "tap",
+        "modifiers": [
+          "ctrl"
+        ]
+      }
+    }
+  },
+  {
+    "name": "duplicate modifiers",
+    "message": {
+      "v": 1,
+      "type": "keyboard.key",
+      "id": "r1",
+      "payload": {
+        "key": "c",
+        "action": "tap",
+        "modifiers": [
+          "ctrl",
+          "ctrl"
+        ]
+      }
+    }
+  },
+  {
+    "name": "QR pairing without proof",
+    "message": {
+      "v": 1,
+      "type": "pairing.begin",
+      "id": "r1",
+      "payload": {
+        "method": "qr",
+        "device_name": "Test phone",
+        "device_public_key": "BAB5-YF2bxxHcFB4Hp7f1dMyJ-bONjzB_gqs1HqYRAtpNdd7K_k89COqCy7VCfB0Sc7UJnRcbv-6hY1EeY1WQ98",
+        "signature": "c5P6RiBLy2tL1H34U9JabPa7ZuEL5KT29e4Lvud-qinFBNhPhLrGHnQKPkG-HNlkYJT5-aDEq0LzoTl7wuCiSQ"
+      }
+    }
+  },
+  {
+    "name": "code pairing with QR proof",
+    "message": {
+      "v": 1,
+      "type": "pairing.begin",
+      "id": "r1",
+      "payload": {
+        "method": "code",
+        "device_name": "Test phone",
+        "device_public_key": "BAB5-YF2bxxHcFB4Hp7f1dMyJ-bONjzB_gqs1HqYRAtpNdd7K_k89COqCy7VCfB0Sc7UJnRcbv-6hY1EeY1WQ98",
+        "signature": "c5P6RiBLy2tL1H34U9JabPa7ZuEL5KT29e4Lvud-qinFBNhPhLrGHnQKPkG-HNlkYJT5-aDEq0LzoTl7wuCiSQ",
+        "token_proof": "Q5a5Yb9_7rhx2rsCtj07uwpgBfRcFLYaO7Ak2f6ks2I"
+      }
+    }
+  },
+  {
+    "name": "short public key",
+    "message": {
+      "v": 1,
+      "type": "pairing.begin",
+      "id": "r1",
+      "payload": {
+        "method": "code",
+        "device_name": "Test phone",
+        "device_public_key": "AAAA",
+        "signature": "c5P6RiBLy2tL1H34U9JabPa7ZuEL5KT29e4Lvud-qinFBNhPhLrGHnQKPkG-HNlkYJT5-aDEq0LzoTl7wuCiSQ"
+      }
+    }
+  },
+  {
+    "name": "file name \"../evil.txt\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "../evil.txt",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"..\\\\evil.txt\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "..\\evil.txt",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"C:\\\\evil.txt\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "C:\\evil.txt",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"/etc/passwd\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "/etc/passwd",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"..\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "..",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \".\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": ".",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "file name \"bad\\u0000name\"",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "bad\u0000name",
+        "size": 2048,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "client-chosen destination",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "photo.jpg",
+        "size": 2048,
+        "conflict": "fail",
+        "destination": "C:/Windows"
+      }
+    }
+  },
+  {
+    "name": "negative size",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "photo.jpg",
+        "size": -1,
+        "conflict": "fail"
+      }
+    }
+  },
+  {
+    "name": "unknown conflict policy",
+    "message": {
+      "v": 1,
+      "type": "transfer.offer",
+      "id": "r1",
+      "payload": {
+        "name": "photo.jpg",
+        "size": 2048,
+        "conflict": "overwrite"
+      }
+    }
+  },
+  {
+    "name": "request by path instead of id",
+    "message": {
+      "v": 1,
+      "type": "transfer.request",
+      "id": "r1",
+      "payload": {
+        "file_id": "../../secret"
+      }
+    }
+  }
+]
