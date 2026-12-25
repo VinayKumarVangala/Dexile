@@ -228,6 +228,21 @@
     }
   },
   {
+    "name": "open pairing with QR proof",
+    "message": {
+      "v": 1,
+      "type": "pairing.begin",
+      "id": "r1",
+      "payload": {
+        "method": "open",
+        "device_name": "Test phone",
+        "device_public_key": "BAB5-YF2bxxHcFB4Hp7f1dMyJ-bONjzB_gqs1HqYRAtpNdd7K_k89COqCy7VCfB0Sc7UJnRcbv-6hY1EeY1WQ98",
+        "signature": "c5P6RiBLy2tL1H34U9JabPa7ZuEL5KT29e4Lvud-qinFBNhPhLrGHnQKPkG-HNlkYJT5-aDEq0LzoTl7wuCiSQ",
+        "token_proof": "Q5a5Yb9_7rhx2rsCtj07uwpgBfRcFLYaO7Ak2f6ks2I"
+      }
+    }
+  },
+  {
     "name": "short public key",
     "message": {
       "v": 1,

@@ -21,6 +21,49 @@
     }
   },
   {
+    "name": "empty clipboard list",
+    "message": {
+      "v": 1,
+      "type": "clipboard.host_list",
+      "re": "r1",
+      "payload": {
+        "items": [],
+        "omitted": 0,
+        "history": true
+      }
+    }
+  },
+  {
+    "name": "empty text in clipboard list",
+    "message": {
+      "v": 1,
+      "type": "clipboard.host_list",
+      "re": "r1",
+      "payload": {
+        "items": [
+          "Newest text",
+          ""
+        ],
+        "omitted": 0,
+        "history": true
+      }
+    }
+  },
+  {
+    "name": "clipboard list without history",
+    "message": {
+      "v": 1,
+      "type": "clipboard.host_list",
+      "re": "r1",
+      "payload": {
+        "items": [
+          "Newest text"
+        ],
+        "omitted": 0
+      }
+    }
+  },
+  {
     "name": "unknown error code",
     "message": {
       "v": 1,

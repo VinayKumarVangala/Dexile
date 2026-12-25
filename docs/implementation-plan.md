@@ -1,6 +1,6 @@
 # DEXILE Implementation Plan
 
-Source: `docs/requirements/SRS.md` (SRS v1.0, 23 December 2026). Status: approved 23 December 2026. Phase 0 in progress.
+Source: `docs/requirements/SRS.md` (SRS v1.0, 23 December 2026). Status: approved 23 December 2026. Phase 0 complete. Phases 1 to 5 in progress.
 
 ## 1. Starting point
 

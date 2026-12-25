@@ -341,6 +341,31 @@
       "additionalProperties": false
     },
     {
+      "title": "clipboard.list_host",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "type": {
+          "const": "clipboard.list_host"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/request_id"
+        },
+        "payload": {
+          "$ref": "clipboard.schema.json#/$defs/clipboard.list_host"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "payload",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    {
       "title": "clipboard.set_host",
       "type": "object",
       "properties": {

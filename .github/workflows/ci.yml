@@ -28,7 +28,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            packages: --workspace
+          - os: ubuntu-latest
+            packages: ""
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:
@@ -41,9 +45,9 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
         shell: bash
       - run: cargo fmt --all --check
-      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
-      - run: cargo test --locked --workspace --all-features
-      - run: cargo build --locked --workspace --release
+      # The desktop app needs Windows. The default members build everywhere.
+      - run: cargo clippy --locked ${{ matrix.packages }} --all-targets --all-features -- -D warnings
+      - run: cargo test --locked ${{ matrix.packages }} --all-features
 
   web:
     runs-on: ubuntu-latest
@@ -81,4 +85,4 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
-      - run: ./gradlew spotlessCheck :protocol:test :app:lintDebug :app:assembleDebug
+      - run: ./gradlew spotlessCheck :protocol:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

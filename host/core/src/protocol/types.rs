@@ -213,6 +213,7 @@ impl From<PlatformError> for ErrorCode {
             PlatformError::ClipboardEmpty => Self::ClipboardEmpty,
             PlatformError::ClipboardUnsupportedFormat => Self::ClipboardUnsupportedFormat,
             PlatformError::ClipboardUnavailable => Self::ClipboardUnavailable,
+            PlatformError::SecretStorage => Self::InternalError,
         }
     }
 }

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEXILE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
+      <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M9 20h6M12 16v4" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></symbol>
+    </svg>
+
+    <nav aria-label="Sections">
+      <div class="brand"><img src="logo.svg" alt="" width="36" height="36" /><span>DEXILE</span></div>
+      <button data-page="home" aria-current="page"><svg aria-hidden="true"><use href="#i-home" /></svg>Home</button>
+      <button data-page="devices"><svg aria-hidden="true"><use href="#i-phone" /></svg>Devices<b id="device-count" hidden></b></button>
+      <button data-page="files"><svg aria-hidden="true"><use href="#i-file" /></svg>Files<b id="file-count" hidden></b></button>
+      <button data-page="settings"><svg aria-hidden="true"><use href="#i-gear" /></svg>Settings</button>
+      <p id="open-badge" hidden>Open to connect is on</p>
+    </nav>
+
+    <main>
+      <p id="error" role="alert" hidden></p>
+      <div id="attempt" class="card attempt" role="alertdialog" aria-labelledby="attempt-title" hidden>
+        <div>
+          <h2 id="attempt-title"><span id="attempt-name"></span> wants to control this computer</h2>
+          <p id="attempt-help">Approve only if your phone shows the same code.</p>
+        </div>
+        <p id="attempt-code" class="code"></p>
+        <div class="row">
+          <button id="approve" class="primary">Approve</button>
+          <button id="reject">Reject</button>
+        </div>
+      </div>
+
+      <section id="page-home">
+        <div id="status" class="hero" role="status" aria-live="polite">
+          <div class="link" aria-hidden="true">
+            <span class="node"><svg><use href="#i-pc" /></svg></span>
+            <span class="wire"></span>
+            <span class="node"><svg><use href="#i-phone" /></svg></span>
+          </div>
+          <h1 id="status-title">Starting…</h1>
+          <p id="status-detail"></p>
+          <button id="disconnect" class="danger" hidden>Disconnect</button>
+        </div>
+        <div id="network-warning" class="card notice" hidden>
+          <h2 id="network-title">Your phone cannot reach this computer yet</h2>
+          <p id="network-text"></p>
+          <button id="allow-public" class="primary" hidden>Allow on this network</button>
+        </div>
+        <div class="card pair">
+          <div class="pair-text">
+            <h2>Pair a phone</h2>
+            <ol>
+              <li>Connect your phone to the same Wi-Fi or hotspot.</li>
+              <li>Open DEXILE on your phone.</li>
+              <li>Tap <strong>Scan QR code</strong>, or choose <strong id="pair-name">this computer</strong> from the list.</li>
+            </ol>
+            <button id="open-pairing" class="primary">Show pairing code</button>
+            <button id="close-pairing" hidden>Hide code</button>
+          </div>
+          <div id="qr-area" hidden>
+            <img id="qr" alt="Pairing QR code" width="200" height="200" />
+            <p id="qr-time"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-devices" hidden>
+        <h1>Devices</h1>
+        <p class="lead">These phones can control this computer. Remove any that you do not recognise.</p>
+        <ul id="devices" class="card"></ul>
+      </section>
+
+      <section id="page-files" hidden>
+        <div class="title-row">
+          <div>
+            <h1>Files</h1>
+            <p class="lead">Your phone can download only the files that you add here.</p>
+          </div>
+          <button id="share" class="primary">Add files</button>
+        </div>
+        <ul id="transfers" class="card" aria-label="Transfers"></ul>
+        <ul id="shared" class="card" aria-label="Files for your phone"></ul>
+        <div class="card setting">
+          <div>
+            <h2>Received files</h2>
+            <p id="folder"></p>
+          </div>
+          <button id="change-folder">Change folder</button>
+        </div>
+      </section>
+
+      <section id="page-settings" hidden>
+        <h1>Settings</h1>
+        <h2 class="group">Connecting</h2>
+        <div class="card">
+          <label class="setting">
+            <span><strong>Open to connect</strong><small>Any phone on your network can connect without a code or your approval.</small></span>
+            <input type="checkbox" role="switch" data-setting="open_to_connect" />
+          </label>
+          <p id="open-warning" class="warning" hidden>
+            Anyone on this network can now control this computer. Use this only at home, and turn it off when you do not need it.
+          </p>
+          <label class="setting">
+            <span><strong>Confirm after a QR scan</strong><small>Ask for your approval even when a phone scanned the code.</small></span>
+            <input type="checkbox" role="switch" data-setting="approve_qr_pairing" />
+          </label>
+          <label class="setting">
+            <span><strong>Allow public networks</strong><small>Also listen on networks that Windows marks as public.</small></span>
+            <input type="checkbox" role="switch" data-setting="allow_public_networks" />
+          </label>
+        </div>
+        <h2 class="group">Advanced</h2>
+        <div class="card">
+          <label class="setting">
+            <span><strong>Largest file</strong><small>In megabytes.</small></span>
+            <input id="max-size" type="number" min="1" max="1048576" required />
+          </label>
+          <label class="setting">
+            <span><strong>Port</strong><small>Change this only if another program uses it.</small></span>
+            <input id="port" type="number" min="1024" max="65535" required />
+          </label>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

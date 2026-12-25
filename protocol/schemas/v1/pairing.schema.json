@@ -9,7 +9,8 @@
         "method": {
           "enum": [
             "qr",
-            "code"
+            "code",
+            "open"
           ]
         },
         "device_name": {

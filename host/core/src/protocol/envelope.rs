@@ -176,6 +176,7 @@ messages!(
         KeyboardText(TypeText) = "keyboard.text", Required;
         KeyboardKey(KeyEvent) = "keyboard.key", Required;
         ClipboardGetHost(Empty) = "clipboard.get_host", Required;
+        ClipboardListHost(Empty) = "clipboard.list_host", Required;
         ClipboardSetHost(ClipboardContent) = "clipboard.set_host", Required;
         TransferList(Empty) = "transfer.list", Required;
         TransferOffer(TransferOffer) = "transfer.offer", Required;
@@ -197,6 +198,7 @@ messages!(
         PairingChallenge(PairingChallenge) = "pairing.challenge", Required;
         PairingComplete(PairingComplete) = "pairing.complete", Required;
         ClipboardHostResult(ClipboardContent) = "clipboard.host_result", Required;
+        ClipboardHostList(ClipboardList) = "clipboard.host_list", Required;
         ClipboardStatus(ClipboardStatus) = "clipboard.status", Required;
         TransferListResult(TransferListResult) = "transfer.list_result", Required;
         TransferAccept(TransferAccept) = "transfer.accept", Required;

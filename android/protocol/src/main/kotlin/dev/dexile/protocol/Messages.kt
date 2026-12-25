@@ -61,6 +61,9 @@ enum class PairingMethod {
 
     @SerialName("code")
     Code,
+
+    @SerialName("open")
+    Open,
 }
 
 @Serializable
@@ -410,6 +413,21 @@ data object ClipboardGetHost : ClientMessage
 data class ClipboardHostResult(
     val text: ClipboardText,
 ) : HostMessage
+
+@Serializable
+data object ClipboardListHost : ClientMessage
+
+@Serializable
+data class ClipboardHostList(
+    val items: List<ClipboardText>,
+    val omitted: StrictLong,
+    val history: StrictBoolean,
+) : HostMessage {
+    init {
+        require(items.size in 1..50 && omitted in 0..1_000) { "Value out of range" }
+        require(items.sumOf { it.value.encodeToByteArray().size } <= ClipboardText.MAX_BYTES) { "Value out of range" }
+    }
+}
 
 @Serializable
 data class ClipboardSetHost(

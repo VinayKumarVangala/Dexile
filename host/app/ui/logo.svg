@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DEXILE">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18283e" /><stop offset="1" stop-color="#0b1320" /></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3de0b4" /><stop offset="1" stop-color="#4abeff" /></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#tile)" />
+  <path fill="url(#mark)" fill-rule="evenodd" d="M162 108h86a148 148 0 0 1 0 296h-86a34 34 0 0 1-34-34V142a34 34 0 0 1 34-34zM204 164v176l42-38 27 60 34-15-27-59h56z" />
+</svg>

@@ -1,45 +1,31 @@
 package dev.dexile.app
 
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import dev.dexile.app.ui.DexileApp
+import dev.dexile.app.ui.DexileTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private val model: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-                Surface(Modifier.fillMaxSize()) { StartScreen() }
+        lifecycleScope.launch {
+            // A locked phone would end the session in the middle of a task.
+            model.link.collect {
+                val keepOn = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                if (it is Link.Connected) window.addFlags(keepOn) else window.clearFlags(keepOn)
             }
         }
-    }
-}
-
-@Composable
-private fun StartScreen() {
-    Column(
-        modifier = Modifier.safeDrawingPadding().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(R.string.not_connected), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.development_build))
+        setContent {
+            DexileTheme { DexileApp(model) }
+        }
     }
 }

@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Check that the tag matches the app version
+        run: grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" app/build.gradle.kts
+      - run: ./gradlew spotlessCheck :protocol:test :app:testDebugUnitTest :app:lintDebug
+      - name: Build the signed APK
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          DEXILE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          export DEXILE_KEYSTORE="$RUNNER_TEMP/release.jks"
+          printf '%s' "$KEYSTORE" | base64 --decode --ignore-garbage > "$DEXILE_KEYSTORE"
+          ./gradlew :app:assembleRelease
+          rm "$DEXILE_KEYSTORE"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify app/build/outputs/apk/release/app-release.apk
+          mv app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/DEXILE-${GITHUB_REF_NAME#v}-android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: ${{ runner.temp }}/DEXILE-*.apk
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check that the tag matches the host version
+        run: grep -q "^version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked --workspace --all-features
+      - run: npx --yes @tauri-apps/cli@2.13.1 build -- --locked
+        working-directory: host/app
+      - run: mv target/release/bundle/nsis/*-setup.exe "DEXILE-Host-${GITHUB_REF_NAME#v}-windows-x64-setup.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: host/DEXILE-Host-*-setup.exe
+          if-no-files-found: error
+
+  publish:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - run: sha256sum DEXILE-* | tee SHA256SUMS.txt
+        working-directory: files
+      # Every version is a preview until the checks in SRS 15.2 are done.
+      - run: >
+          gh release create "$GITHUB_REF_NAME" files/* --verify-tag --prerelease
+          --title "DEXILE ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

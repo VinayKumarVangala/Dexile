@@ -1,10 +1,11 @@
 //! In-memory adapters that record what the host asked for.
 
+use std::path::Path;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use crate::{
     ClipboardAdapter, ClipboardCapabilities, InputAdapter, InputCapabilities, Key, PlatformError,
-    PointerButton, Result,
+    PointerButton, Result, SystemAdapter,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -32,6 +33,7 @@ pub enum InputEvent {
 struct State {
     events: Vec<InputEvent>,
     clipboard: Option<String>,
+    history: Option<Vec<String>>,
     failure: Option<PlatformError>,
 }
 
@@ -47,6 +49,10 @@ impl FakePlatform {
     /// Makes every later operation fail, or work again with `None`.
     pub fn fail_with(&self, failure: Option<PlatformError>) {
         self.state().failure = failure;
+    }
+
+    pub fn set_history(&self, history: Option<Vec<String>>) {
+        self.state().history = history;
     }
 
     fn state(&self) -> MutexGuard<'_, State> {
@@ -108,8 +114,38 @@ impl ClipboardAdapter for FakePlatform {
             .clone()
             .ok_or(PlatformError::ClipboardEmpty)
     }
+    fn read_history(&self) -> Result<Option<Vec<String>>> {
+        Ok(self.working()?.history.clone())
+    }
     fn write_text(&self, text: &str) -> Result<()> {
         self.working()?.clipboard = Some(text.to_owned());
+        Ok(())
+    }
+}
+
+impl SystemAdapter for FakePlatform {
+    fn os(&self) -> &'static str {
+        "windows"
+    }
+    fn host_name(&self) -> String {
+        "Test PC".to_owned()
+    }
+    fn protect(&self, secret: &[u8]) -> Result<Vec<u8>> {
+        Ok(secret.iter().map(|b| b ^ 0x5a).collect())
+    }
+    fn unprotect(&self, protected: &[u8]) -> Result<Vec<u8>> {
+        self.protect(protected)
+    }
+    fn untrusted_adapters(&self) -> Result<Vec<String>> {
+        Ok(Vec::new())
+    }
+    fn free_space(&self, _folder: &Path) -> Option<u64> {
+        Some(1 << 30)
+    }
+    fn is_valid_file_name(&self, name: &str) -> bool {
+        !name.contains(':')
+    }
+    fn mark_received(&self, _file: &Path) -> std::io::Result<()> {
         Ok(())
     }
 }

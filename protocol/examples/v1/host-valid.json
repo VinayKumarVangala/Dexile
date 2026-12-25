@@ -132,6 +132,22 @@
     }
   },
   {
+    "name": "clipboard.host_list",
+    "message": {
+      "v": 1,
+      "type": "clipboard.host_list",
+      "re": "r1",
+      "payload": {
+        "items": [
+          "Newest text",
+          "Older text"
+        ],
+        "omitted": 0,
+        "history": true
+      }
+    }
+  },
+  {
     "name": "clipboard.status",
     "message": {
       "v": 1,

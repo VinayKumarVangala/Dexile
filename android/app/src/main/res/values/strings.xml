@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DEXILE</string>
-    <string name="not_connected">Not connected</string>
-    <string name="development_build">This development build cannot connect to a computer yet.</string>
 </resources>

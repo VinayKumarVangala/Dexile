@@ -13,15 +13,15 @@ The default port is 47823 (TCP) and is configurable. Everything uses TLS 1.3. Th
 | `GET /v1/ws` | Established in the connection | WebSocket for all messages |
 | `PUT /v1/transfers/{transfer_id}` | Transfer ticket | Upload file content |
 | `GET /v1/transfers/{transfer_id}` | Transfer ticket | Download file content |
-| `GET /` | None | Web client files, from Phase 6 |
+| `GET /` | None | Web client files, from Phase 6. Not available yet |
 
-The host rejects requests whose `Host` header is not one of its own addresses or names. If an `Origin` header is
+The host rejects requests whose `Host` header is not a local IPv4 address. If an `Origin` header is
 present, it must match the host's own origin. Native clients send no `Origin`.
 
 ## Discovery
 
 The host advertises `_dexile._tcp.local` with TXT values `v` (highest protocol version), `os` and `id` (first 16
-characters of the host fingerprint). These values are unauthenticated hints. A match on `id` never replaces checking
+characters of the host fingerprint). `open` is `1` while the host is open to connect. These values are unauthenticated hints. A match on `id` never replaces checking
 the full fingerprint.
 
 ## Envelope
@@ -44,7 +44,7 @@ Binary values are base64url without padding.
 
 | Value | Definition |
 | --- | --- |
-| Host fingerprint | SHA-256 of the DER SubjectPublicKeyInfo in the host's TLS certificate |
+| Host fingerprint | SHA-256 of the DER SubjectPublicKeyInfo in the host's TLS certificate, whose key is ECDSA P-256 |
 | Device public key | Uncompressed P-256 point, 65 bytes |
 | Signature | ECDSA P-256 with SHA-256, raw `r‖s`, 64 bytes. Android must convert from DER |
 | Nonces, challenges, tokens, tickets | 32 bytes from the operating system's secure random source |
@@ -75,7 +75,7 @@ its own connection and for one attempt.
 
 ## Pairing
 
-Pairing works only while the user has the pairing screen open on the host. One attempt runs at a time and an attempt
+Except for open pairing, pairing works only while the user has the pairing screen open on the host. One attempt runs at a time and an attempt
 expires after 120 seconds. After five failed attempts the host closes the pairing screen.
 
 ### QR
@@ -101,6 +101,17 @@ can require an extra approval click.
 6. The user confirms the match on the client, which sends `pairing.approve`, and also approves on the host.
 7. When both have happened, the host stores the device and replies `pairing.complete`.
 
+### Open
+
+This works only while the user has turned on **Open to connect** on the host. It is off by default.
+
+1. The client sends `pairing.begin` with `method: "open"`. If the setting is off, the host replies `pairing_not_active`.
+2. The host checks the signature, stores the device and replies `pairing.complete`. Nobody approves it.
+
+The client pins the host key that it saw, and later sessions are checked like any others. The client must not use this
+method unless the host advertises `open` or has refused code pairing with `pairing_not_active` at an address that the
+user typed. The host refuses it with `permission_denied` once 50 devices are paired.
+
 After `pairing.complete` the host closes the connection. The client reconnects and starts a normal session.
 
 ### Removal
@@ -118,7 +129,8 @@ closes. Revoking on the host ends that device's session immediately.
 4. Either side may send `session.close`.
 
 A session belongs to one connection and cannot be resumed. Reconnecting always signs a new challenge. By default one
-client is active at a time and another gets `session_busy`.
+client is active at a time and another gets `session_busy`. The same device may replace its own session, which it needs
+after losing its connection.
 
 However a session ends, the host first releases every key and button that it holds down, then cancels its transfers.
 
@@ -130,14 +142,15 @@ that have no other result.
 
 | Message | Reply | Behaviour |
 | --- | --- | --- |
-| `pointer.move` | None | Relative movement in pixels. The client applies sensitivity |
+| `pointer.move` | None | Relative movement. The client applies sensitivity, then the computer applies its own pointer speed |
 | `pointer.button` | `ack` if `id` is present | `press` is held until `release` or session end |
 | `pointer.scroll` | None | 120 units is one wheel notch. Positive `dy` scrolls up, positive `dx` scrolls right |
 | `keyboard.text` | `ack` | Inserts Unicode text. Line feed and tab become Enter and Tab. No other control characters |
 | `keyboard.key` | `ack` | Key by name. `modifiers` apply around this action only |
 
 Clients send at most one `pointer.move` per display frame, adding movements together. While disconnected or congested
-they discard movement instead of queueing it. The host accepts up to 250 input messages per second.
+they discard movement instead of queueing it. The host accepts up to 250 movement and scroll
+messages per second and drops the rest. Clicks and keys are never dropped.
 
 An `ack` means the operating system accepted the input. It does not prove that the focused application used it. If
 the host can tell that the target blocks input, it replies `input_restricted`.
@@ -150,11 +163,18 @@ Media keys require `media.controls`. Presentation mode uses `page_down`, `page_u
 | Message | Reply |
 | --- | --- |
 | `clipboard.get_host` | `clipboard.host_result` with text |
+| `clipboard.list_host` | `clipboard.host_list` with `items`, `omitted` and `history` |
 | `clipboard.set_host` | `clipboard.status` with `written`, sent only after the write succeeded |
 
 Text is limited to 262,144 UTF-8 bytes. The schema limits characters, so implementations must also check bytes. Text
 over the limit is refused with `clipboard_too_large` and never cut short. The host never sends clipboard content
 unless asked.
+
+`clipboard.list_host` returns the current text first, then older text from the computer's own clipboard history, newest
+first and without repeats. `history` is `false` when the computer keeps no history or does not allow reading it, so only
+the current text can be listed. A list has 1 to 50 items and at most 262,144 UTF-8 bytes in total. Items that do not fit
+are left out whole and counted in `omitted`. With no text to list, the reply is an error such as `clipboard_empty`. The
+host keeps no history of its own.
 
 ## Files
 
@@ -192,4 +212,5 @@ typed text or host paths. Clients choose behaviour by `code` only.
 | Files | `file_not_found`, `file_conflict`, `file_too_large`, `invalid_file_name`, `insufficient_space`, `transfer_not_found`, `transfer_interrupted` |
 
 The host closes the connection after `unsupported_version`, `message_too_large`, any failed authentication or pairing
-attempt, and repeated `invalid_message` or `rate_limited` errors.
+attempt, and five `invalid_message` or `rate_limited` errors in a session. Refused transfer requests over HTTPS carry the
+same codes as `{"code": "..."}`.

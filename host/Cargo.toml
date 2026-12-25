@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["core", "platform/api"]
+members = ["app", "core", "platform/api", "platform/windows"]
+default-members = ["core", "platform/api", "platform/windows"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,9 +16,24 @@ dexile-platform = { path = "platform/api" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["raw_value"] }
 thiserror = "2.0.24"
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio", "ws"] }
+dexile-core = { path = "core" }
+dexile-windows = { path = "platform/windows" }
+futures-util = "0.3.34"
+if-addrs = "0.16.0"
+mdns-sd = "0.23.1"
+rcgen = { version = "0.14.12", default-features = false, features = ["crypto", "ring"] }
+ring = "0.17.14"
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std"] }
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "handshake"] }
+tokio-util = "0.7.20"
+tracing = "0.1.45"
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+unsafe_code = "deny"
 
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
